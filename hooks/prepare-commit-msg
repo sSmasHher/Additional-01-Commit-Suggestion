@@ -1,0 +1,8 @@
+#!/bin/sh
+# Git передаёт путь к файлу сообщения первым аргументом.
+root=$(git rev-parse --show-toplevel) || exit 0
+python "$root/hooks/suggest.py" "$@" || {
+  echo "Commit suggestion unavailable; enter message manually." >&2
+}
+exit 0
+
